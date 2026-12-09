@@ -13,58 +13,23 @@ import {
   ShoppingBag,
   Utensils,
   Laptop,
+  Icon,
+  Wallet ,
 } from 'lucide-react-native';
 
 type Transaction = {
-  id: string;
+  id: number;
   title: string;
   category: string;
-  date: string;
   amount: number;
-  type: 'income' | 'expense';
-  icon: React.ComponentType<any>;
-}; 
+  transaction_type: 'income' | 'expense';
+  user_id: number;
+};
 
-const transactions: Transaction[] = [
-  {
-    id: '1',
-    title: 'Salary',
-    category: 'Income',
-    date: 'Today',
-    amount: 50000,
-    type: 'income',
-    icon: BriefcaseBusiness,
-  },
-  {
-    id: '2',
-    title: 'Shopping',
-    category: 'Shopping',
-    date: 'Yesterday',
-    amount: 2500,
-    type: 'expense',
-    icon: ShoppingBag,
-  },
-  {
-    id: '3',
-    title: 'Food & Drinks',
-    category: 'Food',
-    date: 'Yesterday',
-    amount: 500,
-    type: 'expense',
-    icon: Utensils,
-  },
-  {
-    id: '4',
-    title: 'Freelance',
-    category: 'Income',
-    date: 'Dec 5',
-    amount: 8000,
-    type: 'income',
-    icon: Laptop,
-  },
-];
-
-function RecentTransactions() {
+type RecentTransactionsProps = {
+  transactions: Transaction[];
+};
+function RecentTransactions({ transactions }: RecentTransactionsProps)  {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -75,20 +40,19 @@ function RecentTransactions() {
       <FlatList
         data={transactions}
         scrollEnabled={false}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => {
-          const isIncome = item.type === 'income';
-            const Icon = item.icon;
+          const isIncome = item.transaction_type === 'income';
           return (
             <View style={styles.transaction}>
               <View style={styles.iconBox}>
-  <Icon size={20} color={colors.textSecondary} />
+  <Wallet size={20} color={colors.textSecondary} />
 </View>
 
               <View style={styles.details}>
                 <Text style={styles.title}>{item.title}</Text>
                 <Text style={styles.subtitle}>
-                  {item.category} · {item.date}
+                  {item.category}
                 </Text>
               </View>
 

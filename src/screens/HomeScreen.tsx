@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React,{useState,useEffect} from 'react';
 import {
   ScrollView,
   StatusBar,
@@ -8,13 +8,33 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
+import { getTransactions } from '../services/api';
 import colors from '../theme/color';
 import BalanceCard from '../components/BalanceCard';
 import SummaryCards from '../components/SummaryCards';
 import RecentTransactions from '../components/RecentTransactions';
 
+type TransactionProp={
+  id:number;
+  title:string;
+  amount:number;
+  category:string;
+  transaction_type: 'income' | 'expense';
+  user_id:number;
+};
+
 function HomeScreen() {
+  const [transactions,setTranscations]=useState<TransactionProp[]>([])// initialize empty array use state
+
+  useEffect(()=>{
+    const fetchData=async()=>{
+      const result= await getTransactions(1);
+      console.log(result);
+      setTranscations(result.data);
+    };
+    fetchData();
+  },[])
+  
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <StatusBar barStyle="light-content" />
@@ -36,7 +56,7 @@ function HomeScreen() {
 
         <BalanceCard />
         <SummaryCards />
-        <RecentTransactions />
+       <RecentTransactions transactions={transactions} />
       </ScrollView>
     </SafeAreaView>
   );
