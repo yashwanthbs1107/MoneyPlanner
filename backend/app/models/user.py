@@ -1,3 +1,4 @@
+
 from sqlalchemy import Column, Integer, String, DateTime
 from sqlalchemy.sql import func
 
@@ -10,4 +11,5 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(100), nullable=False)
     email = Column(String(255), unique=True, nullable=False)
+    google_sub = Column(String(255), unique=True, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
